@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MS-DOTT: A Multi-Modal Off-Road Traversability Dataset</title>
+<meta name="description" content="MS-DOTT: a multi-sensor, day and night dataset for off-road terrain traversability estimation. IISc Bengaluru.">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d231f;--mute:#5d665f;--line:#e2e0d8;--accent:#2f5d46;--soft:#eef2ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+header{text-align:center;padding:56px 0 24px}
+h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.2;margin:0 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--accent)}
+h2{font-size:1.5rem;margin:0 0 14px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:26px 0 8px}
+section{padding:38px 0;border-top:1px solid var(--line)}
+a{color:var(--accent)}
+.authors{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 20px;font-size:1.08rem}
+.affil{color:var(--mute);font-size:.95rem;margin:8px 0 0}
+.buttons,.chips{display:flex;flex-wrap:wrap;gap:10px}
+.buttons{justify-content:center;margin-top:24px}
+.btn{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:10px 22px;font-weight:600;font-size:.95rem}
+.btn.off{background:var(--line);color:var(--mute);cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0 30px}
+.stat{background:var(--soft);border-radius:12px;padding:14px;text-align:center}
+.stat b{display:block;font-size:1.45rem;color:var(--accent)}
+.stat small{color:var(--mute)}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.explorer{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin-top:12px}
+.explorer svg{width:100%;height:auto;display:block;background:#18201b;border-radius:14px}
+.explorer dl{margin:0}
+.explorer dt{color:var(--mute);font-size:.78rem;margin-top:10px}
+.explorer dd{margin:0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.note{color:var(--mute);font-size:.85rem}
+figure{margin:0}
+figure img{width:100%;display:block;border-radius:10px}
+figcaption{color:var(--mute);font-size:.85rem;margin-top:6px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px}
+.ph{border:2px dashed #bbb8ac;border-radius:10px;min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:.85rem;padding:14px}
+.video{aspect-ratio:16/9;width:100%}
+.video iframe,.video video{width:100%;height:100%;border:0;border-radius:12px;background:#000}
+.video .ph{height:100%}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.flow div.col{display:flex;flex-direction:column;gap:8px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-size:.9rem}
+.arrow{color:var(--accent);font-size:1.4rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.86rem;white-space:nowrap}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:center}
+th:first-child,td:first-child{text-align:left}
+tr.ours{background:var(--soft);font-weight:700}
+pre{background:#18201b;color:#e8eee9;border-radius:12px;padding:18px;overflow-x:auto;font-size:.82rem;margin:0}
+footer{color:var(--mute);font-size:.85rem;text-align:center;padding:30px 0 40px;border-top:1px solid var(--line)}
+@media(max-width:700px){.explorer{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{text-align:center;transform:rotate(90deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1><span>MS-DOTT</span>: A Multi-Modal Dataset for Off-Road Traversability Estimation</h1>
+  <div class="authors">
+    <span>Shivani Subramanyan</span><span>Saksham Sharma</span><span>Samahith S A</span><span>Ahaan Kotian</span><span>Suresh Sundaram</span>
+  </div>
+  <p class="affil">Department of Aerospace Engineering, Indian Institute of Science, Bengaluru, India</p>
+  <div class="buttons">
+    <a class="btn" data-link="paper">Paper</a>
+    <a class="btn" data-link="dataset">Dataset</a>
+    <a class="btn" data-link="code">Post-processing code</a>
+    <a class="btn" data-link="driver">ToF Driver</a>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>9</b><small>sensors</small></div>
+  <div class="stat"><b>11</b><small>trajectories</small></div>
+  <div class="stat"><b>3000 m</b><small>distance</small></div>
+  <!-- <div class="stat"><b>90 min</b><small>runtime</small></div> -->
+  <!-- <div class="stat"><b>432K</b><small>camera frames</small></div> -->
+  <!-- <div class="stat"><b>243K</b><small>point clouds</small></div> -->
+</div>
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p>Autonomous robots are gaining traction in off-road environments, driven by their rising demand in agriculture, defense, and search-and-rescue operations. However, these environments are inherently unpredictable and navigation remains a formidable challenge given the complex environmental conditions including challenging terrain and varying illumination. Off-road autonomy requires robust perception across multiple spatial scales and imaging modalities, yet most sensing setups struggle to capture both far-field environmental context and near-field terrain detail simultaneously across various illumination conditions. To facilitate development of robust off-road perception and traversability estimation systems, we propose MS-DOTT (Multi-Sensor Dataset for Off-road Terrain Traversability) a comprehensive multi-modal off-road dataset with long-range 3D sensing and short-range, fine-grained perception to facilitate high-fidelity terrain understanding by combining proprioceptive signals for tracking vehicle dynamics with exteroceptive imaging and pointcloud data. The dataset includes trajectories recorded across nominal lighting, low-light, and no-light conditions with diverse 2D and 3D sensing for both long-range large-scale and short-range high-resolution sensing, as well as 4D RADAR measurements that provide velocity estimates for detected pointclouds. We demonstrate the utility of the dataset by adapting a SOTA multi-sensor fusion method for the purpose of traversability estimation. This dataset will aid the robotics community in advancing research and development of methods for traversability estimation, off-road perception and multisensor fusion in unstructured environments.</p>
+</section>
+
+<section id="video">
+  <h2>Video</h2>
+  <div class="video" id="videoBox"></div>
+</section>
+
+<!-- <section id="sensors">
+  <h2>Sensors and data</h2>
+  <p>Pick a sensor to see its coverage and what it records. Change the zoom to compare near-field detail with long-range reach.</p>
+  <div class="chips" id="sensorChips"></div>
+  <div class="chips" id="zoomChips" style="margin-top:8px"></div>
+  <div class="explorer">
+    <div>
+      <svg id="fov" viewBox="0 0 600 560" role="img" aria-label="Top-down view of sensor field of view around the vehicle"></svg>
+      <p class="note">Top-down view of horizontal field of view and maximum range. Downward tilt and ground footprint are not modelled. Dashed outlines mean only the angle is specified.</p>
+    </div>
+    <div class="card" id="info" aria-live="polite"></div>
+  </div>
+</section> -->
+
+<section id="system">
+  <h2>System overview</h2>
+  <!-- <p>The sensor suite is mounted on the <b>Botsync Copernicus</b>, a rugged differential-drive UGV that also provides wheel odometry. All cameras and the MID360 LiDAR look down at the near-field terrain, while the HAP LiDAR and 4D RADAR look ahead.</p> -->
+  <figure data-img="copernicus.png" data-alt="Copernicus UGV with the MS-DOTT sensor rig" data-cap="The MS-DOTT data collection platform"></figure>
+
+  <!-- <h3>Recording pipeline</h3>
+  <div class="flow">
+    <div class="col"><div class="node">GigE cameras</div><div class="node">LiDARs and RADAR</div><div class="node">Other sensors</div></div>
+    <div class="arrow">→</div>
+    <div class="col"><div class="node">PCIe Power-over-Ethernet card</div><div class="node">Ethernet switch</div><div class="node">USB hub</div></div>
+    <div class="arrow">→</div>
+    <div class="col"><div class="node"><b>Jetson AGX Orin 64 GB</b><br>ROS 2 Humble, composable recorders</div><div class="node">WD SN850X NVMe SSD</div></div>
+  </div> -->
+
+  <div class="grid">
+    <div class="card"><b>Calibration</b><br>Checkerboard intrinsics. Extrinsics from mechanical mounting positions, checked qualitatively and published on <code>/tf_static</code>.</div>
+    <div class="card"><b>Synchronization</b><br>Software synchronized. Median inter-sensor time difference 8.71 ms (std. 63.44 ms) over 11 trajectories.</div>
+    <div class="card"><b>Format</b><br>All streams in MCAP (ROS 2). ZED2 data in Stereolabs <code>.svo</code>.</div>
+    <div class="card"><b>Post-processing</b><br>FAST-LIO odometry (HAP + Xsens IMU), distance-based ToF outlier removal, CLAHE contrast enhancement for thermal.</div>
+    <div class="card"><b>Driver</b><br>ROS 2 driver for the Helios2+ ToF camera and CUDA-accelerated point painting for coloured point clouds.</div>
+    <div class="card"><b>Terrain</b><br>Terrain includes mud, grassy fields, loose gravel paths and undulating ground in a forest-like environment..</div>
+  </div>
+  <!-- <p>We also developed a </p> -->
+  <!-- <p class="note"></p> -->
+</section>
+
+<!-- <section id="results">
+  <h2>Traversability estimation</h2>
+  <p>We adapt <b>SALON</b> to different sensor combinations, replacing DINOv2 with <b>AnyThermal</b> for thermal input in no-light conditions. Results are qualitative.</p>
+  <div class="chips" id="sceneChips"></div>
+  <div class="chips" id="layerChips" style="margin-top:8px"></div>
+  <p id="sceneText"></p>
+  <div class="grid" id="sceneGrid"></div>
+</section>
+
+<section id="compare">
+  <h2>How MS-DOTT compares</h2>
+  <p>Select what your research needs to filter the datasets.</p>
+  <div class="chips" id="needChips"></div>
+  <p class="note" id="count" aria-live="polite"></p>
+  <div class="scroll"><table id="table"></table></div>
+</section>
+
+<section id="limits">
+  <h2>Known limitations</h2>
+  <ul>
+    <li>No 360° surround-view camera coverage.</li>
+    <li>Short trajectories (about 250 m) at low speed (about 1 m/s), so not suited to high-speed dynamics.</li>
+    <li>Harsh sunlight significantly reduces ToF point density in day sequences.</li>
+    <li>No hardware time synchronization, and no quantitative calibration reprojection errors.</li>
+  </ul> -->
+<!-- </section> -->
+
+<section id="citation">
+  <h2>Citation</h2>
+  <pre id="bib">@misc{subramanyan2026msdottmultimodaldatasetoffroad,
+      title={MS-DOTT: A Multi-Modal Dataset for Off-Road Traversability Estimation}, 
+      author={Shivani Subramanyan and Saksham Sharma and Samahith SA and Ahaan Kotian and Suresh Sundaram},
+      year={2026},
+      eprint={2611.02992},
+      archivePrefix={arXiv},
+      primaryClass={cs.RO},
+      url={https://arxiv.org/abs/2611.02992}, 
+}
+}</pre>
+  <p><button class="chip" id="copy">Copy BibTeX</button></p>
+</section>
+
+<footer>We acknowledge the support of the Kotak IISc AI–ML Centre (KIAC) for the sensors used in this work.</footer>
+</div>
+
+<script>
+/* ========== EDIT THESE ========== */
+const LINKS = {
+  paper:   "https://arxiv.org/abs/2611.02992",
+  dataset: "https://huggingface.co/datasets/shiv-0101/MS-DOTT",   // paste dataset URL
+  code:    "https://github.com/airl-iisc/ms-dott-post-proc",    // paste post-processing repo URL
+  driver:  "https://github.com/airl-iisc/lucid-helios2-ros2-driver",
+};
+const VIDEO = "assets/msdott_supplementary.mp4";               // YouTube link, or "assets/video.mp4"
+const SHOW_PLACEHOLDERS = true; // false = hide any figure you have not added
+/* ================================ */
+
+const $ = s => document.querySelector(s);
+
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.classList.add('off'); a.textContent += " (coming soon)"; }
+});
+
+(function video(){
+  const box = $('#videoBox');
+  const yt = VIDEO.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/);
+  if (yt) box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}" title="MS-DOTT video" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  else if (VIDEO) box.innerHTML = `<video src="${VIDEO}" controls playsinline preload="metadata"></video>`;
+  else if (SHOW_PLACEHOLDERS) box.innerHTML = '<div class="ph">Video coming soon</div>';
+  else $('#video').remove();
+})();
+
+function loadFigure(fig, file, alt, cap){
+  fig.innerHTML = "";
+  fig.hidden = false;
+  const img = new Image();
+  img.style.width = "100%";
+  img.style.height = "300px";
+  img.style.objectFit = "contain";
+  img.alt = alt;
+  img.onerror = () => {
+    if (SHOW_PLACEHOLDERS) img.outerHTML = `<div class="ph">${alt}<br>Add assets/${file}</div>`;
+    else fig.hidden = true;
+  };
+  img.src = "assets/" + file;
+  fig.append(img);
+  if (cap) fig.insertAdjacentHTML('beforeend', `<figcaption>${cap}</figcaption>`);
+}
+document.querySelectorAll('figure[data-img]').forEach(f => loadFigure(f, f.dataset.img, f.dataset.alt, f.dataset.cap));
+
+function chips(el, labels, onPick){
+  labels.forEach((label, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.textContent = label; b.setAttribute('aria-pressed', i === 0);
+    b.onclick = () => { [...el.children].forEach(c => c.setAttribute('aria-pressed', c === b)); onPick(i); };
+    el.append(b);
+  });
+}
+
+/* ---------- Sensor explorer ---------- */
+// const SENSORS = [
+//  {n:"Livox HAP", c:"#5aa9ff", fov:120, r:150, d:{Type:"Solid-state 3D LiDAR, forward",Data:"Point cloud, ~44.9K points per scan; IMU stream",Rate:"10 Hz",Range:"150 m",FOV:"120° × 25°",Use:"Long-range awareness, path planning, place recognition"}},
+//  {n:"Livox MID360", c:"#4fd1a5", fov:360, r:40, d:{Type:"3D LiDAR, downward",Data:"Point cloud, ~19.8K points per scan; IMU stream",Rate:"10 Hz",Range:"40 m",FOV:"360° × 52°",Use:"Mid-range mapping, traversability baseline"}},
+//  {n:"Helios2+ ToF", c:"#ff8a5c", fov:67, r:5, d:{Type:"Lucid Time-of-Flight camera, downward",Data:"Dense point cloud, ~233K points per scan",Rate:"15 Hz",Range:"5 m (8.3 m max)",FOV:"67° × 51°",Use:"Fine terrain detail such as pebbles and roots"}},
+//  {n:"4D RADAR", c:"#c49bff", fov:120, r:300, d:{Type:"ARS548 RDI, 77 GHz, forward",Data:"4D point cloud with Doppler velocity, ~300 points per scan",Rate:"10 Hz",Range:"300 m",FOV:"120° × 30°",Use:"Weather-agnostic perception"}},
+//  {n:"ZED2 stereo", c:"#ffd35c", fov:110, r:20, d:{Type:"Stereo camera, downward",Data:"RGB and stereo depth, 1280×960",Rate:"10 Hz",Range:"20 m (3D detection)",FOV:"110° × 70°",Use:"Auxiliary short-range terrain understanding"}},
+//  {n:"FLIR RGB", c:"#ff6f91", fov:48, d:{Type:"FLIR Blackfly S, downward",Data:"RGB images, 1920×1080",Rate:"30 Hz",FOV:"48° × 36°",Use:"Daytime RGB baseline"}},
+//  {n:"HDR RGB", c:"#7ee0ff", fov:70, d:{Type:"Lucid TDR054S (IMX490), downward",Data:"HDR images, 1920×1080; 123 dB with AltaView tone mapping",Rate:"10 Hz",FOV:"70° × 50°",Use:"Glare and low-light terrain understanding"}},
+//  {n:"Thermal", c:"#ff5c5c", fov:30, d:{Type:"Trimer TRA_L6D_ZDN LWIR, downward",Data:"Thermal images, 640×480",Rate:"30 Hz",FOV:"30° × 23°",Use:"Terrain understanding in low or no light"}},
+//  {n:"INS / GNSS", c:"#b8c4bb", d:{Type:"Xsens MTi-680G",Data:"9-axis IMU and L1/L2 RTK GNSS",Accuracy:"0.2° roll/pitch, 0.5° heading",Use:"Localization and vehicle inertial data"}}
+// ];
+// const ZOOMS = [10, 50, 320];
+// let cur = 0, zoom = 2;
+// const CX = 300, CY = 440, R = 400;
+// const pt = (a, r) => [CX + r * Math.sin(a), CY - r * Math.cos(a)];
+// function wedge(fov, r){
+//   if (fov >= 360) return `M ${CX-r} ${CY} a ${r} ${r} 0 1 0 ${2*r} 0 a ${r} ${r} 0 1 0 ${-2*r} 0`;
+//   const h = fov * Math.PI / 360, [x1,y1] = pt(-h, r), [x2,y2] = pt(h, r);
+//   return `M ${CX} ${CY} L ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2} Z`;
+// }
+// function draw(){
+//   const max = ZOOMS[zoom], s = SENSORS[cur];
+//   let g = "";
+//   for (let i = 1; i <= 4; i++){
+//     const r = R*i/4;
+//     g += `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="#3a463e"/><text x="${CX+5}" y="${CY-r+14}" fill="#8fa096" font-size="12">${max*i/4} m</text>`;
+//   }
+//   if (s.fov){
+//     const rad = s.r ? s.r/max*R : R*.9;
+//     g += `<path d="${wedge(s.fov, rad)}" fill="${s.c}" fill-opacity="${s.r ? .3 : .15}" stroke="${s.c}" stroke-width="2" ${s.r ? '' : 'stroke-dasharray="7 6"'}/>`;
+//   }
+//   g += `<rect x="${CX-11}" y="${CY-14}" width="22" height="30" rx="4" fill="#fff"/><path d="M ${CX} ${CY-10} l 6 9 h -12 z" fill="#18201b"/><text x="${CX}" y="${CY+34}" fill="#fff" font-size="12" text-anchor="middle">UGV</text>`;
+//   if (!s.fov) g += `<text x="${CX}" y="60" fill="#fff" font-size="15" text-anchor="middle">Proprioceptive sensor: no field of view</text>`;
+//   else if (s.r > max) g += `<text x="${CX}" y="30" fill="#fff" font-size="14" text-anchor="middle">Reaches ${s.r} m, beyond this zoom</text>`;
+//   $('#fov').innerHTML = g;
+//   $('#info').innerHTML = `<b><span class="dot" style="background:${s.c}"></span>${s.n}</b><dl>${Object.entries(s.d).map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+// }
+// chips($('#sensorChips'), SENSORS.map(s => s.n), i => { cur = i; draw(); });
+// chips($('#zoomChips'), ["Near: 10 m", "Mid: 50 m", "Full: 320 m"], i => { zoom = [0,1,2][i]; draw(); });
+// zoom = 2;
+// [...$('#zoomChips').children].forEach((c,i) => c.setAttribute('aria-pressed', i === 2));
+// draw();
+
+/* ---------- Results viewer ---------- */
+// const SCENES = [
+//  {n:"Day glare", t:"Overexposure drops a tree from the FLIR costmap. The HDR camera keeps it.", v:[["day_flir","FLIR RGB"],["day_hdr","HDR RGB"]]},
+//  {n:"Night", t:"The underexposed FLIR image marks clear ground as high cost. HDR and thermal handle low light better.", v:[["night_flir","FLIR RGB"],["night_hdr","HDR RGB"],["night_thermal","Thermal"]]},
+//  {n:"Multi-scale 3D", t:"ToF picks up near-field obstacles that the LiDAR costmaps miss, while MID360 and HAP cover more ground.", v:[["scale_tof","Helios ToF"],["scale_mid360","MID360"],["scale_hap","HAP"]]}
+// ];
+// let scene = 0, layer = 0;
+// function showScene(){
+//   const s = SCENES[scene];
+//   $('#sceneText').textContent = s.t;
+//   $('#layerChips').children[0].textContent = scene === 2 ? "Point cloud" : "Camera input";
+//   $('#sceneGrid').innerHTML = "";
+//   s.v.forEach(([id, label]) => {
+//     const f = document.createElement('figure');
+//     $('#sceneGrid').append(f);
+//     const what = layer ? "costmap" : (scene === 2 ? "cloud" : "input");
+//     loadFigure(f, `${id}_${what}.jpg`, `${label} ${what}`, label);
+//   });
+// }
+// chips($('#sceneChips'), SCENES.map(s => s.n), i => { scene = i; showScene(); });
+// chips($('#layerChips'), ["Camera input", "Costmap"], i => { layer = i; showScene(); });
+// showScene();
+
+// /* ---------- Dataset comparison ---------- */
+// const COLS = ["Thermal","RGB","ToF","LiDAR","Radar","IMU","Stereo","Night"];
+// const DATA = [ // flags follow the order of COLS (Table I of the paper)
+//  ["MS-DOTT","11111111","UGV"],["RUGD","01010100","UGV"],["RELLIS-3D","01010110","UGV"],["CaT","01010101","ATV"],
+//  ["TartanDrive 2.0","01010110","ATV"],["ORFD","01010101","Car"],["GOOSE","11011100","Car"],["OORD","01001101","SUV"],
+//  ["M2P2","11010111","UGV"],["TOMD","01010110","UGV"],["ORAD-3D","01010001","Car"],["STONE","01010101","UGV"],
+//  ["BotanicGarden","01010110","UGV"],["DiTer++","11010101","Legged"]
+// ];
+// const need = new Set();
+// function table(){
+//   const rows = DATA.filter(d => [...need].every(i => d[1][i] === "1"));
+//   $('#table').innerHTML = `<tr><th>Dataset</th>${COLS.map(c => `<th>${c}</th>`).join('')}<th>Platform</th></tr>` +
+//     rows.map(d => `<tr class="${d[0]==='MS-DOTT'?'ours':''}"><td>${d[0]}</td>${[...d[1]].map(x => `<td>${x==="1"?"✓":"–"}</td>`).join('')}<td>${d[2]}</td></tr>`).join('');
+//   $('#count').textContent = `${rows.length} of ${DATA.length} datasets match`;
+// }
+// COLS.forEach((c,i) => {
+//   const b = document.createElement('button');
+//   b.className = 'chip'; b.textContent = c; b.setAttribute('aria-pressed', false);
+//   b.onclick = () => { need.has(i) ? need.delete(i) : need.add(i); b.setAttribute('aria-pressed', need.has(i)); table(); };
+//   $('#needChips').append(b);
+// });
+// table();
+
+// $('#copy').onclick = async e => {
+//   try { await navigator.clipboard.writeText($('#bib').textContent); e.target.textContent = "Copied"; }
+//   catch { getSelection().selectAllChildren($('#bib')); e.target.textContent = "Selected: press Ctrl/Cmd + C"; }
+// };
+</script>
+</body>
+</html>
