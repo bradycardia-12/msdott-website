@@ -74,6 +74,7 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:30px 0 40px;
     <a class="btn" data-link="dataset">Dataset</a>
     <a class="btn" data-link="code">Post-processing code</a>
     <a class="btn" data-link="driver">ToF Driver</a>
+    <a class="btn" data-link="fusion">ToF-RGB Fusion</a>
   </div>
 </header>
 
@@ -85,6 +86,28 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:30px 0 40px;
   <!-- <div class="stat"><b>432K</b><small>camera frames</small></div> -->
   <!-- <div class="stat"><b>243K</b><small>point clouds</small></div> -->
 </div>
+
+<section id="system">
+  <h2>System overview</h2>
+
+  <div style="display: flex; gap: 20px; align-items: flex-start;">
+
+    <figure style="width: 50%; margin: 0;">
+      <img src="assets/copernicus.png"
+           alt="Copernicus UGV with the MS-DOTT sensor rig"
+           style="width: 100%; height: 500px; object-fit: contain;">
+      <!-- <figcaption>The MS-DOTT data collection platform</figcaption> -->
+    </figure>
+
+    <figure style="width: 50%; margin: 0;">
+      <img src="assets/overview.png"
+           alt="Overview of dataset"
+           style="width: 100%; height: 500px; object-fit: contain;">
+      <!-- <figcaption>The MS-DOTT data collection platform</figcaption> -->
+    </figure>
+
+  </div>
+</section>
 
 <section id="abstract">
   <h2>Abstract</h2>
@@ -110,10 +133,10 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:30px 0 40px;
   </div>
 </section> -->
 
-<section id="system">
-  <h2>System overview</h2>
+<!-- <section id="system"> -->
+  <!-- <h2>System overview</h2> -->
   <!-- <p>The sensor suite is mounted on the <b>Botsync Copernicus</b>, a rugged differential-drive UGV that also provides wheel odometry. All cameras and the MID360 LiDAR look down at the near-field terrain, while the HAP LiDAR and 4D RADAR look ahead.</p> -->
-  <figure data-img="copernicus.png" data-alt="Copernicus UGV with the MS-DOTT sensor rig" data-cap="The MS-DOTT data collection platform"></figure>
+  <!-- <figure data-img="copernicus.png" data-alt="Copernicus UGV with the MS-DOTT sensor rig" data-cap="The MS-DOTT data collection platform"></figure> -->
 
   <!-- <h3>Recording pipeline</h3>
   <div class="flow">
@@ -124,17 +147,17 @@ footer{color:var(--mute);font-size:.85rem;text-align:center;padding:30px 0 40px;
     <div class="col"><div class="node"><b>Jetson AGX Orin 64 GB</b><br>ROS 2 Humble, composable recorders</div><div class="node">WD SN850X NVMe SSD</div></div>
   </div> -->
 
-  <div class="grid">
-    <div class="card"><b>Calibration</b><br>Checkerboard intrinsics. Extrinsics from mechanical mounting positions, checked qualitatively and published on <code>/tf_static</code>.</div>
-    <div class="card"><b>Synchronization</b><br>Software synchronized. Median inter-sensor time difference 8.71 ms (std. 63.44 ms) over 11 trajectories.</div>
-    <div class="card"><b>Format</b><br>All streams in MCAP (ROS 2). ZED2 data in Stereolabs <code>.svo</code>.</div>
-    <div class="card"><b>Post-processing</b><br>FAST-LIO odometry (HAP + Xsens IMU), distance-based ToF outlier removal, CLAHE contrast enhancement for thermal.</div>
-    <div class="card"><b>Driver</b><br>ROS 2 driver for the Helios2+ ToF camera and CUDA-accelerated point painting for coloured point clouds.</div>
-    <div class="card"><b>Terrain</b><br>Terrain includes mud, grassy fields, loose gravel paths and undulating ground in a forest-like environment..</div>
-  </div>
+  <!-- <div class="grid"> -->
+    <!-- <div class="card"><b>Calibration</b><br>Checkerboard intrinsics. Extrinsics from mechanical mounting positions, checked qualitatively and published on <code>/tf_static</code>.</div> -->
+    <!-- <div class="card"><b>Synchronization</b><br>Software synchronized. Median inter-sensor time difference 8.71 ms (std. 63.44 ms) over 11 trajectories.</div> -->
+    <!-- <div class="card"><b>Format</b><br>All streams in MCAP (ROS 2). ZED2 data in Stereolabs <code>.svo</code>.</div> -->
+    <!-- <div class="card"><b>Post-processing</b><br>FAST-LIO odometry (HAP + Xsens IMU), distance-based ToF outlier removal, CLAHE contrast enhancement for thermal.</div> -->
+    <!-- <div class="card"><b>Driver</b><br>ROS 2 driver for the Helios2+ ToF camera and CUDA-accelerated point painting for coloured point clouds.</div> -->
+    <!-- <div class="card"><b>Terrain</b><br>Terrain includes mud, grassy fields, loose gravel paths and undulating ground in a forest-like environment..</div> -->
+  <!-- </div> -->
   <!-- <p>We also developed a </p> -->
   <!-- <p class="note"></p> -->
-</section>
+<!-- </section> -->
 
 <!-- <section id="results">
   <h2>Traversability estimation</h2>
@@ -188,8 +211,9 @@ const LINKS = {
   dataset: "https://huggingface.co/datasets/shiv-0101/MS-DOTT",   // paste dataset URL
   code:    "https://github.com/airl-iisc/ms-dott-post-proc",    // paste post-processing repo URL
   driver:  "https://github.com/airl-iisc/lucid-helios2-ros2-driver",
+  fusion:  "https://github.com/airl-iisc/pointpainter-gpu-ros2"
 };
-const VIDEO = "assets/msdott_supplementary.mp4";               // YouTube link, or "assets/video.mp4"
+const VIDEO = "assets/actual_video.mp4";               // YouTube link, or "assets/video.mp4"
 const SHOW_PLACEHOLDERS = true; // false = hide any figure you have not added
 /* ================================ */
 

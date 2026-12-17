@@ -1,3 +1,0 @@
-# MS-DOTT project page
-
-
